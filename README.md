@@ -52,7 +52,7 @@ Before running the project, install:
 Open a terminal and run:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/xbaines42/DONR
 ```
 
 Enter the project folder:
