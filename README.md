@@ -1,157 +1,245 @@
-# DONR — Volunteer and Donation Tracker
+
+# DONR | Volunteer & Donation Management Platform
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
 ## Project Overview
 
-DONR is a volunteer and donation tracking platform designed to connect volunteers, donors, and nonprofit organizations.
+DONR is a collaborative full-stack web application designed to connect nonprofit organizations, volunteers, and donors through a centralized community engagement platform.
 
-The goal is to help organizations manage volunteer opportunities and donation needs while allowing community members to find ways to contribute.
+The application helps organizations manage volunteer opportunities and donation needs while providing community members with accessible ways to contribute.
 
-## Team Members
+Developed as part of COSC 458 Software Engineering at Morgan State University, DONR demonstrates practical experience in full-stack development, relational databases, collaborative software engineering, and Agile project management.
 
-- Xavier Baines
-- Kyle Holmes
-- Anaya Efferson
-- Kasaan Dornelus
+## Project Objectives
 
-## Technologies Used
+- Simplify nonprofit organization management.
+- Connect volunteers with available opportunities.
+- Improve visibility into organizational donation needs.
+- Centralize volunteer and donation information.
+- Provide role-specific application functionality.
+- Support community engagement through technology.
 
-- Python
-- Flask
-- MySQL
-- HTML
-- CSS
-- JavaScript
+## Core Features
 
-## Features
+| Feature | Description |
+|---|---|
+| User Authentication | User registration and login |
+| Role-Based Functionality | Volunteer, donor, and organization roles |
+| Volunteer Management | Browse and register for volunteer opportunities |
+| Donation Management | View organizational donation needs and track contributions |
+| Organization Dashboard | Manage organizational activities |
+| Database Integration | Persistent data storage using MySQL |
 
-The project includes features such as:
+## Technology Stack
 
-- User registration and login
-- Different user roles: volunteer, donor, and organization
-- Volunteer opportunity listings
-- Volunteer registration for opportunities
-- Donation need listings
-- Donation tracking
-- Organization features and dashboards
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, Flask |
+| Database | MySQL |
+| Authentication | Werkzeug password hashing |
+| Configuration | Environment variables |
+| Version Control | Git, GitHub |
+| Project Management | Trello, Agile workflows |
+| Development Environment | Visual Studio Code |
 
-Only list features that are actually implemented in the current version of the project.
+## System Architecture
 
-## Requirements
+```mermaid
+flowchart TD
+    A[Users] --> B[Web Interface]
+    B --> C[Flask Application]
+    C --> D[Authentication and User Roles]
+    C --> E[Volunteer Management]
+    C --> F[Donation Management]
+    C --> G[Organization Dashboard]
+    D --> H[(MySQL Database)]
+    E --> H
+    F --> H
+    G --> H
+```
 
-Before running the project, install:
+## User Roles
+
+### Volunteer
+
+- Browse volunteer opportunities.
+- Register for available opportunities.
+- Participate in community initiatives.
+
+### Donor
+
+- Browse organizational donation needs.
+- Contribute to nonprofit initiatives.
+- Access donation-related functionality.
+
+### Organization
+
+- Manage volunteer opportunities.
+- Manage donation needs.
+- Access organizational dashboard functionality.
+
+## My Portfolio Focus
+
+**Anaya Efferson — Computer Science, Morgan State University**
+
+My portfolio work on DONR focuses on:
+
+- Full-stack application development.
+- MySQL database configuration and integration.
+- Application troubleshooting and debugging.
+- Environment configuration.
+- Collaborative software development.
+- Application workflow review.
+- Project demonstrations and technical documentation.
+- Security and repository improvements.
+
+This independent portfolio repository preserves the original collaborative project history while showcasing my continued technical development.
+
+## Security Practices
+
+- Environment-based application configuration.
+- Password hashing using Werkzeug.
+- Sensitive environment files excluded from version control.
+- Required Flask secret key configuration.
+- Separate environment configuration template.
+- Local database credentials excluded from public documentation.
+
+## Software Development Process
+
+DONR was developed using collaborative software engineering practices, including:
+
+- Agile project planning.
+- Trello task management.
+- User stories.
+- Git branching.
+- Collaborative development.
+- Application integration.
+- Debugging and troubleshooting.
+- Project demonstrations.
+
+## Installation and Setup
+
+### Prerequisites
 
 - Python 3
 - MySQL Community Server
 - Git
-- Visual Studio Code (recommended)
+- Visual Studio Code (optional)
 
-## Getting Started
-
-### 1. Clone the repository
-
-Open a terminal and run:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/xbaines42/DONR
+git clone https://github.com/Nayascodehous3/DONR-Portfolio.git
+cd DONR-Portfolio
 ```
 
-Enter the project folder:
+### 2. Create a Virtual Environment
 
-```bash
-cd DONR_complete
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-The folder name may be different depending on where you cloned the repository.
-
-### 2. Create a virtual environment
-
-On macOS:
+macOS or Linux:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-On Windows:
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Set up the MySQL database
+### 4. Configure MySQL
 
-Start MySQL and create the DONR database using the project's SQL file.
+Start your local MySQL server and import the provided `schema.sql` file using MySQL Workbench or the MySQL command-line client.
 
-From the project folder, run:
+### 5. Configure Environment Variables
 
-```bash
-mysql -u root -p < schema.sql
+Create a local `.env` file using `.env.example` as a template.
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-Enter your own MySQL password when prompted.
+macOS or Linux:
 
-This imports the database tables and any included demo data.
+```bash
+cp .env.example .env
+```
 
-### 5. Configure environment variables
+Configure your local database credentials and generate a secure Flask secret key:
 
-Create a local `.env` file in the project folder.
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
 
-Add the database settings required by the application, such as the database host, database name, username, and password.
+Never commit your personal `.env` file.
 
-Use your own local MySQL credentials.
-
-**Do not upload your `.env` file to GitHub.**
-
-### 6. Run the application
-
-With your virtual environment activated, run:
+### 6. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open the local address shown in the terminal, commonly:
+Open:
 
-```text
 http://127.0.0.1:5000
-```
 
-## Working With GitHub
+## Future Enhancements
 
-Before starting work, pull the latest changes:
+- Expanded automated test coverage.
+- Enhanced donation analytics.
+- Improved accessibility.
+- Additional dashboard visualizations.
+- Mobile-responsive interface improvements.
+- Cloud deployment.
+- Continuous integration and deployment.
 
-```bash
-git pull origin main
-```
+## Development Team
 
-After making changes:
+| Contributor |
+|---|
+| Xavier Baines |
+| Kyle Holmes |
+| Anaya Efferson |
+| Kasaan Dornelus |
 
-```bash
-git add .
-git commit -m "Describe your changes"
-git push origin main
-```
+## Academic Information
 
-For larger features, create a separate branch and open a pull request before merging into `main`.
+- **Institution:** Morgan State University
+- **Course:** COSC 458 — Software Engineering
+- **Semester:** Fall 2026
+- **Project Type:** Collaborative Full-Stack Application
 
-## Database Notes
+## Original Repository
 
-Each team member should configure their own local MySQL database.
+https://github.com/xbaines42/DONR
 
-The database is not hosted by GitHub. GitHub stores the project files, while MySQL stores the application's user accounts and other data.
+This repository is an independent portfolio copy of a collaborative academic project. Original contributor attribution is preserved.
 
-Do not commit database passwords or private user data.
+## Connect With Me
 
-## Project Status
+**Anaya Efferson**
 
-This project is being developed for COSC 458 Software Engineering.
+- [GitHub](https://github.com/Nayascodehous3)
+- [LinkedIn](https://www.linkedin.com/in/anayaefferson/)
+- Email: nayascodehous3@gmail.com
 
-Features may change as development continues.
-st every workflow before presenting.
+---
+
+Developed to demonstrate how technology can support nonprofit organizations and strengthen community engagement.
