@@ -1,5 +1,12 @@
 .venv/
+venv/
 .env
+.env.*
+!.env.example
 __pycache__/
 *.pyc
 .DS_Store
+*.log
+.pytest_cache/
+instance/
+.vscode/
